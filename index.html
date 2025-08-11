@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Utopia Sweets by Elyse - Artisan Chocolates & Confections</title>
+    <meta name="description" content="Handcrafted chocolates and custom confections for holidays, weddings, corporate events, and special occasions.">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-purple: #6B46C1;
+            --primary-pink: #EC4899;
+            --primary-teal: #14B8A6;
+            --dark-purple: #4C1D95;
+            --light-pink: #FDF2F8;
+            --light-purple: #F3E8FF;
+            --text-dark: #1F2937;
+            --text-light: #6B7280;
+            --white: #FFFFFF;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, var(--light-purple) 0%, var(--light-pink) 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--primary-pink) 100%);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 10px 0;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .header-btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 16px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            background: rgba(255,255,255,0.9);
+            color: var(--primary-purple);
+            transition: all 0.3s ease;
+        }
+        
+        .header-btn:hover {
+            background: var(--white);
+            transform: scale(1.05);
+        }
+        
+        .logo-section {
+            text-align: center;
+            padding: 30px 20px 20px;
+        }
+        
+        .logo {
+            width: 200px;
+            height: auto;
+            margin-bottom: 10px;
+        }
+        
+        .tagline {
+            color: var(--text-light);
+            font-size: 14px;
+            font-style: italic;
+        }
+        
+        .hero-section {
+            background: var(--white);
+            border-radius: 20px;
+            margin: 20px 0;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .hero-image {
+            width: 100%;
+            height: auto;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--primary-pink) 100%);
+            color: var(--white);
+            padding: 30px 20px;
+            border-radius: 20px;
+            margin: 20px 0;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(107, 70, 193, 0.3);
+        }
+        
+        .cta-title {
+            font-size: 24px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        .cta-subtitle {
+            font-size: 16px;
+            margin-bottom: 20px;
+            opacity: 0.95;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+        }
+        
+        .btn-primary {
+            background: var(--white);
+            color: var(--primary-purple);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+        }
+        
+        .btn-secondary {
+            background: rgba(255,255,255,0.2);
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--primary-purple);
+        }
+        
+        .btn-icon {
+            margin-right: 10px;
+            font-size: 20px;
+        }
+        
+        .section {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 30px 20px;
+            margin: 20px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .section-title {
+            font-size: 22px;
+            color: var(--primary-purple);
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .menu-preview {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .menu-thumb {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .menu-thumb:hover {
+            transform: scale(1.05);
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .gallery-item {
+            background: linear-gradient(135deg, var(--light-purple) 0%, var(--light-pink) 100%);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            text-decoration: none;
+            color: var(--primary-purple);
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(107, 70, 193, 0.2);
+            border-color: var(--primary-purple);
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .social-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 24px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-instagram {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            color: var(--white);
+        }
+        
+        .social-facebook {
+            background: #1877F2;
+            color: var(--white);
+        }
+        
+        .social-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 177.78%;
+            margin: 20px 0;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .press-card {
+            background: linear-gradient(135deg, var(--light-purple) 0%, var(--light-pink) 100%);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .press-card h3 {
+            color: var(--primary-purple);
+            margin-bottom: 10px;
+        }
+        
+        .press-card p {
+            color: var(--text-light);
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-light);
+            font-size: 14px;
+        }
+        
+        .footer-logo {
+            font-size: 24px;
+            color: var(--primary-purple);
+            margin-bottom: 10px;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            overflow: auto;
+        }
+        
+        .modal-content {
+            margin: 15% auto;
+            display: block;
+            width: 90%;
+            max-width: 700px;
+        }
+        
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .close:hover {
+            color: var(--primary-pink);
+        }
+        
+        @media (min-width: 480px) {
+            .cta-buttons {
+                flex-direction: row;
+                justify-content: center;
+            }
+            
+            .btn {
+                width: auto;
+                min-width: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-container">
+                <a href="sms:248-230-0400" class="header-btn">💬 Text Us</a>
+                <a href="mailto:utopiasweetsbyelyse@gmail.com" class="header-btn">✉️ Email</a>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="logo-section">
+            <img src="raw-assets/Logo.png" alt="Utopia Sweets by Elyse" class="logo">
+            <p class="tagline">Handcrafted with Love • Custom Confections • Huntington Woods, MI</p>
+        </div>
+        
+        <div class="hero-section">
+            <img src="raw-assets/image .jpg" alt="Artisan Chocolates" class="hero-image">
+            <div class="cta-section">
+                <h1 class="cta-title">Ready to Order?</h1>
+                <p class="cta-subtitle">Custom chocolates for your special occasion</p>
+                <div class="cta-buttons">
+                    <a href="sms:248-230-0400" class="btn btn-primary">
+                        <span class="btn-icon">💬</span> Text: (248) 230-0400
+                    </a>
+                    <a href="mailto:utopiasweetsbyelyse@gmail.com" class="btn btn-secondary">
+                        <span class="btn-icon">✉️</span> Email Us
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">Our Menu</h2>
+            <div class="menu-preview">
+                <img src="raw-assets/menu page 1.PNG" alt="Menu Page 1" class="menu-thumb" onclick="openModal(this)">
+                <img src="raw-assets/menu page 2.PNG" alt="Menu Page 2" class="menu-thumb" onclick="openModal(this)">
+                <img src="raw-assets/menu page 3.PNG" alt="Menu Page 3" class="menu-thumb" onclick="openModal(this)">
+                <img src="raw-assets/menu page 4.PNG" alt="Menu Page 4" class="menu-thumb" onclick="openModal(this)">
+            </div>
+            <p style="text-align: center; color: var(--text-light); font-size: 14px;">Tap images to enlarge</p>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">Gallery Collections</h2>
+            <div class="gallery-grid">
+                <a href="#" class="gallery-item">🎄 Holidays</a>
+                <a href="#" class="gallery-item">🏢 Corporate</a>
+                <a href="#" class="gallery-item">💍 Weddings & Showers</a>
+                <a href="#" class="gallery-item">🎉 Special Events</a>
+                <a href="#" class="gallery-item">📮 Letter Boxes</a>
+                <a href="#" class="gallery-item">⚽ Sports</a>
+                <a href="#" class="gallery-item">🍫 Trays</a>
+                <a href="#" class="gallery-item">✨ View All</a>
+            </div>
+            <p style="text-align: center; color: var(--text-light); font-size: 14px; margin-top: 15px;">
+                Gallery coming soon! Contact us for custom designs.
+            </p>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">See Our Work in Action</h2>
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/EuUeaIprBoE" 
+                        title="Utopia Sweets Video" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                </iframe>
+            </div>
+            
+            <div class="press-card">
+                <h3>Featured in The Jewish News</h3>
+                <p>"Huntington Woods Mom Turns Chocolate Creations into Thriving Business"</p>
+                <a href="https://www.thejewishnews.com/culture/huntington-woods-mom-turns-chocolate-creations-into-thriving-business/article_da4c3dd2-354b-4c31-b45f-d18f740f5e9b.html" 
+                   class="btn btn-primary" 
+                   target="_blank" 
+                   rel="noopener noreferrer">
+                    Read Article
+                </a>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">Follow Us</h2>
+            <div class="social-links">
+                <a href="https://www.instagram.com/utopia_sweets_by_elyse" 
+                   class="social-btn social-instagram" 
+                   target="_blank" 
+                   rel="noopener noreferrer">
+                    <span>📷</span>
+                </a>
+                <a href="https://www.facebook.com/profile.php?id=100067237083687" 
+                   class="social-btn social-facebook" 
+                   target="_blank" 
+                   rel="noopener noreferrer">
+                    <span>f</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="footer-logo">🍫</div>
+        <p>Utopia Sweets by Elyse</p>
+        <p>Handcrafted Chocolates & Custom Confections</p>
+        <p>Huntington Woods, Michigan</p>
+    </footer>
+    
+    <div id="menuModal" class="modal">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="modalImg">
+    </div>
+    
+    <script>
+        function openModal(img) {
+            const modal = document.getElementById('menuModal');
+            const modalImg = document.getElementById('modalImg');
+            modal.style.display = 'block';
+            modalImg.src = img.src;
+        }
+        
+        function closeModal() {
+            document.getElementById('menuModal').style.display = 'none';
+        }
+        
+        window.onclick = function(event) {
+            const modal = document.getElementById('menuModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
