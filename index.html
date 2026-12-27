@@ -5,6 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Utopia Sweets by Elyse - Artisan Chocolates & Confections</title>
     <meta name="description" content="Handcrafted chocolates and custom confections for holidays, weddings, corporate events, and special occasions.">
+    <link rel="icon" type="image/png" href="small-assets/icon.png">
+    <link rel="apple-touch-icon" href="small-assets/icon.png">
+    <!-- Link previews need full web addresses, not relative ones -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://beans0063.github.io/utopia-sweets/">
+    <meta property="og:title" content="Utopia Sweets by Elyse">
+    <meta property="og:description" content="Handcrafted chocolates and custom confections for holidays, weddings, corporate events, and special occasions.">
+    <meta property="og:image" content="https://beans0063.github.io/utopia-sweets/small-assets/share-preview.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
     
     <style>
         * {
@@ -198,16 +209,120 @@
             margin-bottom: 20px;
         }
         
+        .section-hint {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        
         .menu-thumb {
+            display: block;
             width: 100%;
-            height: auto;
+            padding: 0;
+            border: 1px solid var(--light-purple);
             border-radius: 10px;
+            background: var(--white);
+            overflow: hidden;
             cursor: pointer;
             transition: transform 0.3s ease;
         }
         
+        .menu-thumb img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+        
         .menu-thumb:hover {
-            transform: scale(1.05);
+            transform: scale(1.03);
+        }
+        
+        a:focus-visible,
+        button:focus-visible,
+        summary:focus-visible {
+            outline: 3px solid var(--primary-purple);
+            outline-offset: 3px;
+        }
+        
+        .info-list {
+            list-style: none;
+            margin: 15px 0;
+        }
+        
+        .info-list li {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--light-purple);
+        }
+        
+        .info-list strong {
+            color: var(--primary-purple);
+        }
+        
+        .info-lead {
+            text-align: center;
+            margin-top: 10px;
+        }
+        
+        .info-note {
+            background: var(--light-purple);
+            border-radius: 15px;
+            padding: 15px;
+            font-size: 15px;
+        }
+        
+        .faq {
+            margin-top: 10px;
+        }
+        
+        .faq details {
+            border-bottom: 1px solid var(--light-purple);
+        }
+        
+        .faq summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 14px 0;
+            color: var(--primary-purple);
+            font-weight: 600;
+            cursor: pointer;
+            list-style: none;
+        }
+        
+        .faq summary::-webkit-details-marker {
+            display: none;
+        }
+        
+        .faq summary::after {
+            content: "+";
+            font-size: 24px;
+            line-height: 1;
+        }
+        
+        .faq details[open] summary::after {
+            content: "\2212";
+        }
+        
+        .faq-answer {
+            padding-bottom: 16px;
+        }
+        
+        .faq-answer p + p {
+            margin-top: 10px;
+        }
+        
+        .faq-answer h3 {
+            font-size: 16px;
+            margin-top: 18px;
+        }
+        
+        .faq-answer h3:first-child {
+            margin-top: 0;
         }
         
         .gallery-grid {
@@ -282,7 +397,8 @@
             padding-bottom: 56.25%;
         }
 
-        .video-container iframe {
+        .video-container iframe,
+        .video-container video {
             position: absolute;
             top: 0;
             left: 0;
@@ -323,36 +439,76 @@
         }
         
         .modal {
-            display: none;
-            position: fixed;
-            z-index: 1000;
-            left: 0;
-            top: 0;
             width: 100%;
             height: 100%;
-            background-color: rgba(0,0,0,0.9);
+            max-width: none;
+            max-height: none;
+            border: none;
+            background: rgba(0,0,0,0.92);
             overflow: auto;
         }
         
         .modal-content {
-            margin: 15% auto;
             display: block;
-            width: 90%;
+            width: 94%;
             max-width: 700px;
+            height: auto;
+            margin: 70px auto 90px;
+            border-radius: 8px;
         }
         
-        .close {
-            position: absolute;
-            top: 15px;
-            right: 35px;
-            color: #f1f1f1;
-            font-size: 40px;
-            font-weight: bold;
+        .modal button {
+            position: fixed;
+            min-width: 48px;
+            height: 48px;
+            border: none;
+            border-radius: 24px;
+            background: var(--white);
+            color: var(--primary-purple);
+            font-size: 26px;
+            line-height: 1;
             cursor: pointer;
         }
         
-        .close:hover {
-            color: var(--primary-pink);
+        .modal button:focus-visible {
+            outline-color: var(--primary-pink);
+        }
+        
+        .modal .close {
+            top: 12px;
+            right: 12px;
+        }
+        
+        .modal .prev,
+        .modal .next {
+            bottom: 20px;
+        }
+        
+        .modal .prev {
+            left: calc(50% - 110px);
+        }
+        
+        .modal .next {
+            right: calc(50% - 110px);
+        }
+        
+        .modal-count {
+            position: fixed;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 4px 12px;
+            border-radius: 16px;
+            background: rgba(0,0,0,0.75);
+            color: var(--white);
+            font-size: 14px;
+            white-space: nowrap;
+        }
+        
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition: none !important;
+            }
         }
         
         @media (min-width: 480px) {
@@ -380,27 +536,50 @@
     
     <div class="container">
         <div class="logo-section">
-            <img src="https://beans0063.github.io/utopia-sweets/small-assets/Logo.png" alt="Utopia Sweets by Elyse" class="logo">
+            <h1><img src="small-assets/Logo.png" alt="Utopia Sweets by Elyse" class="logo" width="274" height="278"></h1>
             <p class="tagline">Handcrafted with Love • Custom Confections • Huntington Woods, MI</p>
         </div>
         
         <div class="hero-section">
-            <img src="https://beans0063.github.io/utopia-sweets/small-assets/image_.png" alt="Artisan Chocolates" class="hero-image">
+            <img src="small-assets/image_.png" alt="Chocolate covered Oreos decorated in pink, white and gold" class="hero-image" width="480" height="640">
         </div>
         
         <div class="section">
             <h2 class="section-title">Our Menu</h2>
-            <p style="text-align: center; color: var(--text-light); font-size: 14px; margin-top: 0; margin-bottom: 15px;">Tap images to enlarge</p>
+            <p class="section-hint">Tap a page to enlarge</p>
             <div class="menu-preview">
-                <img src="https://beans0063.github.io/utopia-sweets/small-assets/menu%20page%201.png" alt="Menu Page 1" class="menu-thumb" onclick="openModal(this)">
-                <img src="https://beans0063.github.io/utopia-sweets/small-assets/menu%20page%202.png" alt="Menu Page 2" class="menu-thumb" onclick="openModal(this)">
-                <img src="https://beans0063.github.io/utopia-sweets/small-assets/menu%20page%203.png" alt="Menu Page 3" class="menu-thumb" onclick="openModal(this)">
-                <img src="https://beans0063.github.io/utopia-sweets/small-assets/menu%20page%204.png" alt="Menu Page 4" class="menu-thumb" onclick="openModal(this)">
+                <button type="button" class="menu-thumb">
+                    <img src="small-assets/menu-2026-12-page-1.jpg" alt="Menu page 1: Smashing Sweets and Chocolate Covered Treats" width="1125" height="1450">
+                </button>
+                <button type="button" class="menu-thumb">
+                    <img src="small-assets/menu-2026-12-page-2.jpg" alt="Menu page 2: Mini Size Chocolate Treats and Treat Boxes" width="1125" height="1450">
+                </button>
+                <button type="button" class="menu-thumb">
+                    <img src="small-assets/menu-2026-12-page-3.jpg" alt="Menu page 3: Letter and Number Boxes, and Trays" width="1125" height="1450">
+                </button>
+                <button type="button" class="menu-thumb">
+                    <img src="small-assets/menu-2026-12-page-4.jpg" alt="Menu page 4: Berries, Bombtastic Beverages, Extra Sweet and Goodie Bags" width="1125" height="1450">
+                </button>
             </div>
         </div>
         
+        <div class="section" id="icing-sheets">
+            <h2 class="section-title">Edible Icing Sheets</h2>
+            <p class="info-lead">We do not charge by the image, but rather by the sheet. Each sheet is <strong>$10.00</strong>.</p>
+            <p class="info-lead">Each edible icing sheet can fit:</p>
+            <ul class="info-list">
+                <li><span>Oreo size images</span><strong>12</strong></li>
+                <li><span>Full size Rice Krispy treat images</span><strong>20</strong></li>
+                <li><span>Mini size Rice Krispy treat images</span><strong>30</strong></li>
+                <li><span>Full size s'more images</span><strong>30</strong></li>
+                <li><span>Mini size s'more images</span><strong>45</strong></li>
+                <li><span>Pretzel size images</span><strong>45</strong></li>
+            </ul>
+            <p class="info-note">Once a proof is approved, you are authorizing print. Any changes after print will result in additional charges. Please check all spelling before approval.</p>
+        </div>
+        
         <div class="cta-section">
-            <h1 class="cta-title">Ready to Order?</h1>
+            <h2 class="cta-title">Ready to Order?</h2>
             <p class="cta-subtitle">Custom chocolates for your special occasion</p>
             <div class="cta-buttons">
                 <a href="sms:248-230-0400" class="btn btn-primary">
@@ -409,6 +588,78 @@
                 <a href="mailto:utopiasweetsbyelyse@gmail.com" class="btn btn-secondary">
                     <span class="btn-icon">✉️</span> Email Us
                 </a>
+            </div>
+        </div>
+        
+        <div class="section" id="faq">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <div class="faq">
+                <details>
+                    <summary>Do you offer gluten free options?</summary>
+                    <div class="faq-answer">
+                        <p>Yes! We offer gluten free chocolate covered Oreos, chocolate covered pretzels and caramel twisted chocolate covered pretzels.</p>
+                        <p>All edible icing sheets are gluten free.</p>
+                    </div>
+                </details>
+                <details>
+                    <summary>Are you kosher?</summary>
+                    <div class="faq-answer">
+                        <p>No, we are not a kosher kitchen.</p>
+                    </div>
+                </details>
+                <details>
+                    <summary>Are you nut free?</summary>
+                    <div class="faq-answer">
+                        <p>We do not use nuts in our products, our chocolate comes from nut free facilities, and our edible icing sheets are nut free.</p>
+                        <p><strong>HOWEVER, our kitchen is NOT nut free.</strong></p>
+                        <p>Sprinkles are often manufactured in facilities that share equipment with nuts. Please be advised that we are not responsible for any cross contamination that may occur due to sprinkle use and any allergies that may result in cross contamination.</p>
+                        <p>You may request no sprinkles.</p>
+                    </div>
+                </details>
+                <details>
+                    <summary>What is included in a small treat box?</summary>
+                    <div class="faq-answer">
+                        <p>Small treat boxes with full-size pretzels have 8 pieces. With small-size pretzels, they have 12 pieces.</p>
+                    </div>
+                </details>
+                <details>
+                    <summary>What is included in a large treat box?</summary>
+                    <div class="faq-answer">
+                        <p>Large treat boxes with full-size pretzels have 16 pieces. With small-size pretzels, they have 24 pieces.</p>
+                    </div>
+                </details>
+                <details>
+                    <summary>How many pieces per tray and what is the breakdown?</summary>
+                    <div class="faq-answer">
+                        <h3>18" tray: 102 pieces</h3>
+                        <p>$200, or $230 with images/logos</p>
+                        <ul class="info-list">
+                            <li><span>Oreos</span><strong>12</strong></li>
+                            <li><span>Mini Rice Krispy treats</span><strong>15</strong></li>
+                            <li><span>Mini s'mores</span><strong>15</strong></li>
+                            <li><span>Mini pretzels</span><strong>30</strong></li>
+                            <li><span>Mini caramel twisted pretzels</span><strong>30</strong></li>
+                        </ul>
+                        <h3>16" tray: 70 pieces</h3>
+                        <p>$160, or $180 with images/logos</p>
+                        <ul class="info-list">
+                            <li><span>Oreos</span><strong>10</strong></li>
+                            <li><span>Mini Rice Krispy treats</span><strong>10</strong></li>
+                            <li><span>Mini s'mores</span><strong>10</strong></li>
+                            <li><span>Mini pretzels</span><strong>20</strong></li>
+                            <li><span>Mini caramel twisted pretzels</span><strong>20</strong></li>
+                        </ul>
+                        <h3>12" tray</h3>
+                        <p>$110, or $130 with images/logos</p>
+                        <ul class="info-list">
+                            <li><span>Oreos</span><strong>4</strong></li>
+                            <li><span>Mini Rice Krispy treats</span><strong>5</strong></li>
+                            <li><span>Mini s'mores</span><strong>6</strong></li>
+                            <li><span>Mini chocolate covered pretzels</span><strong>12</strong></li>
+                            <li><span>Mini caramel twisted chocolate covered pretzels</span><strong>12</strong></li>
+                        </ul>
+                    </div>
+                </details>
             </div>
         </div>
         
@@ -437,6 +688,7 @@
             <div class="video-container">
                 <iframe src="https://www.youtube.com/embed/EuUeaIprBoE"
                         title="Utopia Sweets Video"
+                        loading="lazy"
                         frameborder="0"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         allowfullscreen>
@@ -445,11 +697,39 @@
 
             <div class="video-container horizontal">
                 <iframe src="https://www.youtube.com/embed/2y5RTtusL8E"
-                        title="Utopia Sweets Video"
+                        title="Utopia Sweets on Armchair Expert with Dax Shepard"
+                        loading="lazy"
                         frameborder="0"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         allowfullscreen>
                 </iframe>
+            </div>
+            
+            <div class="video-container">
+                <video controls playsinline preload="none"
+                       poster="small-assets/video-ckc-holiday-trays.jpg"
+                       aria-label="CKC Agency delivering Utopia Sweets holiday trays around Metro Detroit">
+                    <source src="small-assets/video-ckc-holiday-trays.mp4" type="video/mp4">
+                </video>
+            </div>
+            
+            <div class="video-container">
+                <video controls playsinline preload="none"
+                       poster="small-assets/video-jackie-tohn.jpg"
+                       aria-label="Jackie Tohn's Instagram story about her Utopia Sweets chocolates">
+                    <source src="small-assets/video-jackie-tohn.mp4" type="video/mp4">
+                </video>
+            </div>
+            
+            <div class="press-card">
+                <h3>The Sweetest Delivery</h3>
+                <p>"So excited the Campbell family loved the treat box!"</p>
+                <a href="https://www.instagram.com/reel/DWrBv3mEpNJ/" 
+                   class="btn btn-primary" 
+                   target="_blank" 
+                   rel="noopener noreferrer">
+                    Watch on Instagram
+                </a>
             </div>
             
             <div class="press-card">
@@ -469,12 +749,14 @@
             <div class="social-links">
                 <a href="https://www.instagram.com/utopia_sweets_by_elyse" 
                    class="social-btn social-instagram" 
+                   aria-label="Utopia Sweets on Instagram"
                    target="_blank" 
                    rel="noopener noreferrer">
                     <span>📷</span>
                 </a>
                 <a href="https://www.facebook.com/profile.php?id=100067237083687" 
                    class="social-btn social-facebook" 
+                   aria-label="Utopia Sweets on Facebook"
                    target="_blank" 
                    rel="noopener noreferrer">
                     <span>f</span>
@@ -490,29 +772,50 @@
         <p>Huntington Woods, Michigan</p>
     </footer>
     
-    <div id="menuModal" class="modal">
-        <span class="close" onclick="closeModal()">&times;</span>
-        <img class="modal-content" id="modalImg">
-    </div>
+    <dialog id="menuModal" class="modal" aria-label="Menu">
+        <img class="modal-content" id="modalImg" src="small-assets/menu-2026-12-page-1.jpg" alt="">
+        <button type="button" class="close" aria-label="Close menu">&times;</button>
+        <button type="button" class="prev" aria-label="Previous page">&lsaquo;</button>
+        <span class="modal-count" id="modalCount" aria-live="polite"></span>
+        <button type="button" class="next" aria-label="Next page">&rsaquo;</button>
+    </dialog>
     
     <script>
-        function openModal(img) {
-            const modal = document.getElementById('menuModal');
-            const modalImg = document.getElementById('modalImg');
-            modal.style.display = 'block';
-            modalImg.src = img.src;
+        const modal = document.getElementById('menuModal');
+        const modalImg = document.getElementById('modalImg');
+        const modalCount = document.getElementById('modalCount');
+        const pages = Array.from(document.querySelectorAll('.menu-thumb img'));
+        let current = 0;
+        
+        function showPage(index) {
+            current = (index + pages.length) % pages.length;
+            modalImg.src = pages[current].src;
+            modalImg.alt = pages[current].alt;
+            modalCount.textContent = (current + 1) + ' of ' + pages.length;
+            modal.scrollTop = 0;
         }
         
-        function closeModal() {
-            document.getElementById('menuModal').style.display = 'none';
-        }
+        document.querySelectorAll('.menu-thumb').forEach(function(button, index) {
+            button.addEventListener('click', function() {
+                showPage(index);
+                document.body.style.overflow = 'hidden';
+                modal.showModal();
+            });
+        });
         
-        window.onclick = function(event) {
-            const modal = document.getElementById('menuModal');
-            if (event.target == modal) {
-                modal.style.display = 'none';
-            }
-        }
+        modal.querySelector('.close').addEventListener('click', function() { modal.close(); });
+        modal.querySelector('.prev').addEventListener('click', function() { showPage(current - 1); });
+        modal.querySelector('.next').addEventListener('click', function() { showPage(current + 1); });
+        
+        // Tapping the dark background closes the menu; Esc is handled by the browser
+        modal.addEventListener('click', function(event) {
+            if (event.target === modal) modal.close();
+        });
+        modal.addEventListener('close', function() { document.body.style.overflow = ''; });
+        modal.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowLeft') showPage(current - 1);
+            if (event.key === 'ArrowRight') showPage(current + 1);
+        });
     </script>
 </body>
 </html>
